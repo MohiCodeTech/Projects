@@ -3,239 +3,453 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Musica AI Vibe - Music to Sheet Music & Playable Piano Roll</title>
+  <title>MUSICA — Intelligent Music Transcription & Learning Platform</title>
+  <meta name="description" content="MUSICA is an advanced music technology platform designed to help musicians turn audio into sheet music, analyze tempo and pitch, and master music theory.">
   
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Audiowide (Headings/Branding) & Inter (Sans-Serif) & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   
-  <!-- OpenSheetMusicDisplay for crisp MusicXML sheet music rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/opensheetmusicdisplay@1.8.8/build/opensheetmusicdisplay.min.js"></script>
-
   <!-- App Stylesheet -->
   <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/jpeg" href="/static/images/logo.jpg">
 </head>
 <body>
-  <div class="container">
-    
-    <!-- App Header -->
-    <header class="app-header">
-      <div class="brand-wrapper">
-        <div class="logo-icon">🎵</div>
-        <div>
-          <h1 class="brand-title">Musica AI Vibe</h1>
-          <p class="brand-subtitle">AI-Powered Music Transcription, BPM Detection, Piano Roll & Sheet Music</p>
-        </div>
-      </div>
-      <div class="header-badges">
-        <span class="badge">⚡ BPM & Tempo</span>
-        <span class="badge cyan">🎼 Sheet Music</span>
-        <span class="badge emerald">🎹 Playable Piano Roll</span>
-      </div>
-    </header>
 
-    <!-- Upload & Input Card -->
-    <section class="glass-card">
-      <div class="upload-zone" id="dropzone">
-        <div class="upload-icon-wrapper">
-          <span>🎧</span>
-        </div>
-        <h2 class="upload-title">Drop your audio file here, or click to browse</h2>
-        <p class="upload-desc">Upload any piece of music to extract notes, sheet music, tempo, and piano roll</p>
-        <p class="file-types">Supports MP3, WAV, FLAC, OGG, M4A, AAC, AIFF</p>
-        <input type="file" id="file-input" class="hidden-file-input" accept="audio/*">
-      </div>
-
-      <!-- Options & Presets Bar -->
-      <div class="options-bar">
-        <!-- Mode Selector -->
-        <div class="mode-selector">
-          <span class="mode-label">Transcription Mode:</span>
-          <button class="mode-btn active" id="mode-poly" title="Captures chords and multi-voice arrangements">✨ Polyphonic (Chords + Melody)</button>
-          <button class="mode-btn" id="mode-melody" title="Optimized for vocal, flute, violin or solo piano lead">🎤 Melody Focus (Solo Lead)</button>
-        </div>
-
-        <!-- Quick Demo Samples -->
-        <div class="samples-wrapper">
-          <span class="samples-label">Or try a sample track:</span>
-          <button class="sample-pill" data-sample="sample_classical_fur_elise.wav">🎹 Classical (Für Elise)</button>
-          <button class="sample-pill" data-sample="sample_lofi_chords.wav">🎸 Pop/Lo-Fi Chords</button>
-          <button class="sample-pill" data-sample="sample_jazz_blues.wav">🎷 Jazz Blues Hook</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Progress Card (Hidden initially) -->
-    <section class="glass-card progress-card" id="progress-card">
-      <div class="progress-spinner"></div>
-      <div class="progress-status" id="progress-status">Analyzing Audio Spectrogram...</div>
-      <div class="progress-sub" id="progress-sub">Extracting pitch, detecting tempo and beats per minute</div>
-    </section>
-
-    <!-- Results Section (Revealed when analyzed) -->
-    <section class="results-section" id="results-section">
+  <!-- Navigation Bar: Links on LEFT, MUSICA Logo on RIGHT -->
+  <header class="site-header">
+    <div class="container nav-container">
       
-      <!-- Metrics Grid -->
-      <div class="metrics-grid">
-        <!-- BPM Card -->
-        <div class="metric-card bpm-card">
-          <div class="metric-icon">⚡</div>
-          <div class="metric-content">
-            <div class="metric-label">Detected Tempo</div>
-            <div class="metric-value">
-              <span id="metric-bpm">120.0</span>
-              <span style="font-size: 1rem; color: #67e8f9; font-weight: 600;">BPM</span>
-              <span class="beat-led" id="beat-led" title="Real-time beat pulse indicator"></span>
-            </div>
-            <div class="metric-sub">Beats Per Minute</div>
-          </div>
-        </div>
-
-        <!-- Key Signature Card -->
-        <div class="metric-card">
-          <div class="metric-icon">🎵</div>
-          <div class="metric-content">
-            <div class="metric-label">Musical Key</div>
-            <div class="metric-value" id="metric-key" style="color: #c084fc;">C Major</div>
-            <div class="metric-sub">Harmonic Profile</div>
-          </div>
-        </div>
-
-        <!-- Duration & Meter Card -->
-        <div class="metric-card">
-          <div class="metric-icon">⏱️</div>
-          <div class="metric-content">
-            <div class="metric-label">Track Duration</div>
-            <div class="metric-value" id="metric-duration">0.0s</div>
-            <div class="metric-sub">4/4 Standard Meter</div>
-          </div>
-        </div>
-
-        <!-- Notes Detected Card -->
-        <div class="metric-card">
-          <div class="metric-icon">🎹</div>
-          <div class="metric-content">
-            <div class="metric-label">Transcribed Notes</div>
-            <div class="metric-value" id="metric-notes" style="color: #34d399;">0 Notes</div>
-            <div class="metric-sub">Polyphonic Pitch Events</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Action & Export Toolbar -->
-      <div class="action-toolbar">
-        <div class="track-info-pill">
-          <span>🎧</span>
-          <span id="track-name" style="font-weight: 600; color: #fff;">Track</span>
-        </div>
-        <div class="btn-group">
-          <a id="btn-download-midi" class="btn btn-primary" download>
-            <span>📥</span> Download MIDI (.mid)
-          </a>
-          <a id="btn-download-musicxml" class="btn btn-cyan" download>
-            <span>🎼</span> Download MusicXML (.musicxml)
-          </a>
-          <button id="btn-print-sheet" class="btn btn-secondary">
-            <span>🖨️</span> Print / Save Score
-          </button>
-        </div>
-      </div>
-
-      <!-- View Tabs -->
-      <div class="view-tabs">
-        <button class="tab-btn active" id="tab-pianoroll">
-          <span>🎹</span> Playable Piano Roll
+      <!-- LEFT: Navigation Links -->
+      <nav class="nav-left" aria-label="Main Navigation">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
         </button>
-        <button class="tab-btn" id="tab-sheet">
-          <span>🎼</span> Sheet Music (Grand Staff)
-        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="/" class="nav-link active">Home</a></li>
+          <li><a href="/transcribe" class="nav-link">Transcribe</a></li>
+          <li><a href="/faq" class="nav-link">FAQ</a></li>
+          <li><a href="/about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT: Logo & Branding -->
+      <div class="nav-right">
+        <a href="/" class="brand-wrapper" title="MUSICA Home">
+          <div class="brand-text-block" style="text-align: right;">
+            <span class="brand-title">MUSICA</span>
+            <span class="brand-tagline">Musicavibe</span>
+          </div>
+          <div class="brand-logo-container">
+            <img src="/static/images/logo.jpg" alt="MUSICA Logo" class="brand-logo-img">
+          </div>
+        </a>
       </div>
 
-      <!-- View 1: Playable Piano Roll -->
-      <div id="view-pianoroll" class="glass-card" style="padding: 0; overflow: hidden;">
-        
-        <!-- Transport Bar -->
-        <div class="transport-bar">
-          <div class="transport-controls">
-            <button class="transport-btn play-btn" id="btn-play" title="Play / Pause (Space)">▶</button>
-            <button class="transport-btn" id="btn-stop" title="Stop & Rewind">⏹</button>
-            <button class="transport-btn" id="btn-loop" title="Loop playback">🔁</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <span class="hero-badge-spark">✦</span> Next-Generation Music Intelligence
+          </div>
+          
+          <h1 class="hero-title">MUSICA</h1>
+          
+          <p class="hero-tagline text-gradient">
+            Music transcription, learning and creativity — powered by intelligent technology.
+          </p>
+          
+          <p class="hero-desc">
+            Engineered to empower musicians, educators, and creators: automatically turn audio into readable music notation, decipher harmonic structures, learn theory intuitively, practice with precision, and experiment with sound.
+          </p>
+
+          <div class="hero-actions">
+            <a href="/transcribe" class="btn btn-primary btn-large">
+              <span>⚡ Start Transcribing</span>
+            </a>
+            <a href="#what-is-musica" class="btn btn-secondary btn-large">
+              <span>Explore MUSICA ↓</span>
+            </a>
+          </div>
+
+          <!-- Dynamic Waveform Visualizer -->
+          <div class="hero-visualizer-container">
+            <canvas id="hero-wave-canvas" class="hero-wave-canvas"></canvas>
             
-            <div class="time-display">
-              <span id="time-current">0:00.0</span> / <span id="time-total">0:00.0</span>
+            <div class="hero-tech-pills">
+              <div class="tech-pill-item">
+                <span class="tech-pill-dot"></span>
+                <span>Polyphonic Pitch Extraction</span>
+              </div>
+              <div class="tech-pill-item">
+                <span class="tech-pill-dot" style="background: var(--accent-purple); box-shadow: 0 0 8px var(--accent-purple);"></span>
+                <span>Real-Time BPM & Meter Analysis</span>
+              </div>
+              <div class="tech-pill-item">
+                <span class="tech-pill-dot" style="background: var(--accent-pink); box-shadow: 0 0 8px var(--accent-pink);"></span>
+                <span>Grand Staff Notation (MusicXML)</span>
+              </div>
+              <div class="tech-pill-item">
+                <span class="tech-pill-dot" style="background: var(--accent-emerald); box-shadow: 0 0 8px var(--accent-emerald);"></span>
+                <span>DAW-Style Playable Piano Roll</span>
+              </div>
             </div>
           </div>
 
-          <!-- Audio Source Switcher -->
-          <div class="audio-source-switch">
-            <span style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;">Sound:</span>
-            <button class="source-btn active" id="src-synth" title="Play notes via built-in piano synthesizer">🎹 Piano Roll Synth</button>
-            <button class="source-btn" id="src-audio" title="Play the original audio recording">🎧 Original Audio</button>
-            <button class="source-btn" id="src-both" title="Play both synth and original audio together">🔀 Layered Both</button>
-          </div>
-
-          <!-- Speed & Controls -->
-          <div style="display: flex; align-items: center; gap: 0.75rem;">
-            <select class="speed-select" id="speed-select" title="Playback Speed">
-              <option value="0.5">0.5x Speed</option>
-              <option value="0.75">0.75x Speed</option>
-              <option value="1.0" selected>1.0x Normal</option>
-              <option value="1.25">1.25x Speed</option>
-              <option value="1.5">1.5x Fast</option>
-            </select>
-
-            <button class="transport-btn" id="btn-zoom-out" title="Zoom Out Time Axis" style="width: 32px; height: 32px; font-size: 0.85rem;">🔍-</button>
-            <button class="transport-btn" id="btn-zoom-in" title="Zoom In Time Axis" style="width: 32px; height: 32px; font-size: 0.85rem;">🔍+</button>
-
-            <!-- Volume & Mute -->
-            <button class="transport-btn" id="btn-mute" title="Mute audio" style="width: 36px; height: 36px;">🔊</button>
-            <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.8" style="width: 70px; accent-color: var(--accent-cyan); cursor: pointer;" title="Volume">
-          </div>
-        </div>
-
-        <!-- Piano Roll Workspace -->
-        <div class="pianoroll-workspace">
-          <div class="pianoroll-viewport">
-            <!-- Piano Keys Vertical Sidebar -->
-            <div class="keyboard-sidebar" id="keyboard-container"></div>
-            
-            <!-- Canvas Container -->
-            <div class="pianoroll-canvas-container">
-              <canvas id="pianoroll-canvas"></canvas>
-            </div>
-          </div>
         </div>
       </div>
-
-      <!-- View 2: Sheet Music Score -->
-      <div id="view-sheet" class="glass-card" style="display: none; padding: 1.5rem;">
-        <div class="sheet-toolbar">
-          <div>
-            <strong>Musical Notation:</strong> Grand Staff (Treble & Bass Clefs) with Measure Bars & Rhythm
-          </div>
-          <div style="color: #64748b; font-size: 0.8rem;">
-            OpenSheetMusicDisplay Engine (MusicXML 3.1)
-          </div>
-        </div>
-
-        <div class="sheet-music-container">
-          <div id="osmd-score-target"></div>
-        </div>
-      </div>
-
     </section>
 
-    <!-- Footer -->
-    <footer class="app-footer">
-      <p>Musica AI Vibe • Intelligent Audio-to-Score & Piano Roll Transcriber • Python & Web Audio</p>
-    </footer>
+    <!-- "MADE BY MUSICIANS, FOR MUSICIANS" (Core Mission / Philosophy Statement) -->
+    <section class="philosophy-section">
+      <div class="container">
+        <div class="philosophy-container reveal">
+          <div class="philosophy-eyebrow">Our Guiding Principle</div>
+          <h2 class="philosophy-headline">Made by Musicians, For Musicians</h2>
+          
+          <div class="philosophy-separator">
+            <span class="separator-line"></span>
+            <span class="separator-icon">𝄞</span>
+            <span class="separator-line"></span>
+          </div>
 
-  </div>
+          <p class="philosophy-text">
+            MUSICA was not built as an impersonal algorithmic experiment. It was born from the raw daily realities of learning instruments, deciphering recorded songs note by note, studying music theory, and struggling with fragmented, complex software. We believe music technology should amplify human creativity, not complicate it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- "WHAT IS MUSICA?" Section -->
+    <section id="what-is-musica" class="what-is-section">
+      <div class="container">
+        <div class="what-is-grid">
+          
+          <div class="reveal">
+            <div class="section-tag cyan">The Platform</div>
+            <h2 class="section-title">What is MUSICA?</h2>
+            <div class="what-is-text">
+              <p>
+                <strong>MUSICA</strong> is a modern music technology platform designed to help musicians, students, and producers work with music more intuitively and effectively.
+              </p>
+              <p>
+                At its core, MUSICA features an audio analysis engine that allows anyone to provide an audio recording — whether a solo piano performance, a guitar riff, or a full composition — and automatically decompose the acoustic sound into structured musical information.
+              </p>
+              <p>
+                Instead of listening repeatedly and manually transcribing notes onto blank staff paper, MUSICA analyzes frequency spectrographs, isolates pitch onsets, calculates the exact tempo in beats per minute, renders standard sheet music notation, and constructs an interactive, playable piano-roll interface right inside your browser.
+              </p>
+              <p style="color: var(--text-dim); font-size: 0.95rem;">
+                * Currently active features are fully functional today. Advanced learning and separation tools are part of our future roadmap detailed below.
+              </p>
+            </div>
+          </div>
+
+          <div class="what-is-visual-card reveal delay-1">
+            <div style="font-family: var(--font-future); font-size: 1.15rem; color: #fff; margin-bottom: 1.25rem;">
+              Audio to Structured Intelligence
+            </div>
+            
+            <div class="visual-step-list">
+              <div class="visual-step-item">
+                <div class="visual-step-icon">🎧</div>
+                <div>
+                  <div class="visual-step-title">1. Raw Acoustic Audio</div>
+                  <div class="visual-step-desc">Accepts MP3, WAV, FLAC, and high-resolution stems up to 50MB.</div>
+                </div>
+              </div>
+
+              <div class="visual-step-item">
+                <div class="visual-step-icon">⚡</div>
+                <div>
+                  <div class="visual-step-title">2. Spectral & Harmonic Analysis</div>
+                  <div class="visual-step-desc">Extracts pitch contours, harmonic peaks, and tempo beat frames.</div>
+                </div>
+              </div>
+
+              <div class="visual-step-item">
+                <div class="visual-step-icon">🎼</div>
+                <div>
+                  <div class="visual-step-title">3. Multi-Format Output</div>
+                  <div class="visual-step-desc">Generates Grand Staff sheet music, downloadable MIDI, MusicXML, and interactive Piano Roll.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CURRENT FEATURES Section (Futuristic Cards) -->
+    <section class="features-section">
+      <div class="container">
+        
+        <div style="text-align: center; max-width: 700px; margin: 0 auto 3rem auto;" class="reveal">
+          <div class="section-tag">Production Engine</div>
+          <h2 class="section-title">Current Features</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">
+            Features implemented, operational, and ready to use today in MUSICA.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          
+          <!-- Card 1: Audio Transcription -->
+          <div class="feature-card reveal delay-1">
+            <div class="feature-card-header">
+              <div class="feature-icon-wrapper">🌊</div>
+              <span class="feature-status-badge">● Live in App</span>
+            </div>
+            <h3 class="feature-title">Audio Transcription</h3>
+            <p class="feature-desc">
+              Convert raw acoustic sound waves into exact musical information. Supports polyphonic multi-note chord detection and melody-focused solo lead transcription.
+            </p>
+            <div class="feature-specs">
+              <span class="feature-spec-tag">Polyphonic</span>
+              <span class="feature-spec-tag">Pitch Tracking</span>
+              <span class="feature-spec-tag">WAV/MP3/FLAC</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Music Sheets -->
+          <div class="feature-card reveal delay-2">
+            <div class="feature-card-header">
+              <div class="feature-icon-wrapper">🎼</div>
+              <span class="feature-status-badge">● Live in App</span>
+            </div>
+            <h3 class="feature-title">Music Sheets</h3>
+            <p class="feature-desc">
+              Generate readable, standard musical notation on a Grand Staff with treble and bass clefs, measure division bars, note stems, and direct MusicXML export.
+            </p>
+            <div class="feature-specs">
+              <span class="feature-spec-tag">Grand Staff</span>
+              <span class="feature-spec-tag">MusicXML 3.1</span>
+              <span class="feature-spec-tag">Printable PDF</span>
+            </div>
+          </div>
+
+          <!-- Card 3: BPM Detection -->
+          <div class="feature-card reveal delay-3">
+            <div class="feature-card-header">
+              <div class="feature-icon-wrapper">⚡</div>
+              <span class="feature-status-badge">● Live in App</span>
+            </div>
+            <h3 class="feature-title">BPM Detection</h3>
+            <p class="feature-desc">
+              Automatically calculate the exact tempo of uploaded music using spectral onset detection, complete with a real-time pulsing beat LED indicator and key estimation.
+            </p>
+            <div class="feature-specs">
+              <span class="feature-spec-tag">Tempo Calc</span>
+              <span class="feature-spec-tag">Beat LED Sync</span>
+              <span class="feature-spec-tag">Harmonic Key</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Piano Roll -->
+          <div class="feature-card reveal delay-1">
+            <div class="feature-card-header">
+              <div class="feature-icon-wrapper">🎹</div>
+              <span class="feature-status-badge">● Live in App</span>
+            </div>
+            <h3 class="feature-title">Playable Piano Roll</h3>
+            <p class="feature-desc">
+              Visualize transcribed notes across an interactive DAW-grade piano-roll timeline. Features real-time playhead scrubbing, zoom controls, and active key illumination.
+            </p>
+            <div class="feature-specs">
+              <span class="feature-spec-tag">Interactive Canvas</span>
+              <span class="feature-spec-tag">Scrubbing</span>
+              <span class="feature-spec-tag">Pitch Labels</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Playback Engine -->
+          <div class="feature-card reveal delay-2">
+            <div class="feature-card-header">
+              <div class="feature-icon-wrapper">🔊</div>
+              <span class="feature-status-badge">● Live in App</span>
+            </div>
+            <h3 class="feature-title">Dual Sound Playback</h3>
+            <p class="feature-desc">
+              Listen to your transcribed notes with an in-browser polyphonic multi-oscillator synthesizer, play the original source recording, or layer both together for immediate ear training.
+            </p>
+            <div class="feature-specs">
+              <span class="feature-spec-tag">Web Audio Synth</span>
+              <span class="feature-spec-tag">Speed 0.5x–1.5x</span>
+              <span class="feature-spec-tag">MIDI Export</span>
+            </div>
+          </div>
+
+          <!-- Card 6: Quick Demo Testing -->
+          <div class="feature-card reveal delay-3">
+            <div class="feature-card-header">
+              <div class="feature-icon-wrapper">✨</div>
+              <span class="feature-status-badge">● Live in App</span>
+            </div>
+            <h3 class="feature-title">Instant Sample Testing</h3>
+            <p class="feature-desc">
+              Test transcription immediately with pre-loaded classical, pop chord progressions, and jazz blues tracks without needing to prepare your own audio files.
+            </p>
+            <div class="feature-specs">
+              <span class="feature-spec-tag">Für Elise</span>
+              <span class="feature-spec-tag">Pop/Lo-Fi</span>
+              <span class="feature-spec-tag">Jazz Blues</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- "THE FUTURE OF MUSICA" Section (AI Learning Assistant & Planned Roadmap) -->
+    <section class="future-section">
+      <div class="container">
+        
+        <div style="text-align: center; max-width: 750px; margin: 0 auto 3.5rem auto;" class="reveal">
+          <div class="section-tag cyan">Vision & Roadmap</div>
+          <h2 class="section-title">THE FUTURE OF MUSICA</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">
+            MUSICA is expanding from a high-precision transcription utility into a comprehensive, intelligent music companion. Explore the upcoming innovations currently in research and development.
+          </p>
+        </div>
+
+        <!-- Spotlight: Music Learning Assistant -->
+        <div class="future-spotlight-card reveal">
+          <div class="spotlight-header">
+            <div>
+              <div class="spotlight-status">
+                <span class="spotlight-status-dot"></span>
+                <span>Flagship Concept • In Active Research</span>
+              </div>
+              <h3 class="spotlight-title">Music Learning Assistant</h3>
+            </div>
+            <div>
+              <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent-cyan);">
+                AI-Powered Interactive Tutor
+              </span>
+            </div>
+          </div>
+
+          <p class="spotlight-desc">
+            The planned <strong>MUSICA Learning Assistant</strong> is being architected as an intelligent mentor that accompanies musicians throughout their practice journey. Beyond static notes, it will interactively explain concepts, listen to practice sessions, and provide real-time guidance.
+          </p>
+
+          <div class="assistant-capabilities-grid">
+            <div class="capability-item">
+              <span class="capability-icon">💡</span>
+              <div class="capability-name">Music Theory & Scales</div>
+              <p class="capability-desc">Interactive breakdowns of major, minor, and modal scales with intuitive visual chord formulas and harmonic explanations.</p>
+            </div>
+
+            <div class="capability-item">
+              <span class="capability-icon">🎙️</span>
+              <div class="capability-name">Microphone Listening</div>
+              <p class="capability-desc">Listens through your device microphone in real time to detect the notes and chords you are physically playing on your instrument.</p>
+            </div>
+
+            <div class="capability-item">
+              <span class="capability-icon">🎯</span>
+              <div class="capability-name">Real-Time Practice Feedback</div>
+              <p class="capability-desc">Immediate visual validation when practicing scales, arpeggios, and chord progressions, highlighting errors gently.</p>
+            </div>
+
+            <div class="capability-item">
+              <span class="capability-icon">📖</span>
+              <div class="capability-name">Sheet Music Decoder</div>
+              <p class="capability-desc">Helps beginners understand sheet music by translating complex symbols, key signatures, and rhythmic divisions into plain english.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Future Roadmap Milestones -->
+        <h3 class="roadmap-title reveal">Planned Roadmap Milestones</h3>
+        
+        <div class="roadmap-grid">
+          <div class="roadmap-card reveal delay-1">
+            <div class="roadmap-phase">Phase 2.1</div>
+            <div class="roadmap-name">Instrument Separation</div>
+            <p class="roadmap-desc">AI-based stem splitting to isolate vocals, piano, bass, and drums into independent transcription streams.</p>
+          </div>
+
+          <div class="roadmap-card reveal delay-2">
+            <div class="roadmap-phase">Phase 2.2</div>
+            <div class="roadmap-name">Chord & Harmony Detection</div>
+            <p class="roadmap-desc">Automated harmonic analysis detecting Roman numeral chord progressions, inversions, and functional cadences.</p>
+          </div>
+
+          <div class="roadmap-card reveal delay-3">
+            <div class="roadmap-phase">Phase 2.3</div>
+            <div class="roadmap-name">Automatic Arrangement</div>
+            <p class="roadmap-desc">Transposition and voicing adaptation to instantly re-arrange transcribed music for different instruments and skill levels.</p>
+          </div>
+
+          <div class="roadmap-card reveal delay-4">
+            <div class="roadmap-phase">Phase 2.4</div>
+            <div class="roadmap-name">DAW & MIDI 2.0 Integration</div>
+            <p class="roadmap-desc">Deep export workflows for Ableton, Logic Pro, FL Studio, and Cubase with full expressive velocity and MPE parameters.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="container reveal" style="padding-bottom: 2rem;">
+      <div class="glass-card" style="text-align: center; padding: 4rem 2rem; background: radial-gradient(circle at 50% 50%, rgba(139, 92, 246, 0.15), rgba(13, 17, 30, 0.85)); border-color: rgba(139, 92, 246, 0.4);">
+        <div class="section-tag">Get Started Now</div>
+        <h2 class="section-title text-gradient">Ready to Transcribe Your Music?</h2>
+        <p class="section-subtitle" style="margin-bottom: 2rem;">
+          Upload your audio file to experience polyphonic note extraction, BPM detection, and interactive piano-roll playback.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <a href="/transcribe" class="btn btn-primary btn-large">
+            <span>⚡ Open Transcriber</span>
+          </a>
+          <a href="/faq" class="btn btn-secondary btn-large">
+            <span>Read FAQ</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Site Footer (Large Dark Charcoal, Large MUSICAVIBE Audiowide Text) -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-big-brand">MUSICAVIBE</div>
+      <p class="footer-tagline">Made by Musicians, For Musicians</p>
+      
+      <ul class="footer-nav">
+        <li><a href="/" class="footer-nav-link">Home</a></li>
+        <li><a href="/transcribe" class="footer-nav-link">Transcribe</a></li>
+        <li><a href="/faq" class="footer-nav-link">FAQ</a></li>
+        <li><a href="/about" class="footer-nav-link">About</a></li>
+      </ul>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info-text">
+        MUSICA is an intelligent music technology platform engineered to bridge listening, transcription, theory, and learning.
+      </p>
+      <p class="footer-copy">
+        © 2026 Musicavibe. All rights reserved.Made by a student from St.John's College/ Jaffna and student Of Access. Developed with the assistance of Google Antigravity.
+      </p>
+    </div>
+  </footer>
 
   <!-- Scripts -->
-  <script src="/static/js/synth.js"></script>
-  <script src="/static/js/pianoroll.js"></script>
-  <script src="/static/js/app.js"></script>
+  <script src="/static/js/main.js"></script>
 </body>
 </html>

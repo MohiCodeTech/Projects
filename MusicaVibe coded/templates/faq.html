@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions — MUSICA</title>
+  <meta name="description" content="Answers to common questions about MUSICA audio transcription, sheet music, tempo detection, and our upcoming AI music learning assistant.">
+  
+  <!-- Google Fonts: Audiowide (Headings/Branding) & Inter (Sans-Serif) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/jpeg" href="/static/images/logo.jpg">
+</head>
+<body>
+
+  <!-- Navigation Bar: Links on LEFT, MUSICA Logo on RIGHT -->
+  <header class="site-header">
+    <div class="container nav-container">
+      
+      <!-- LEFT: Navigation Links -->
+      <nav class="nav-left" aria-label="Main Navigation">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/transcribe" class="nav-link">Transcribe</a></li>
+          <li><a href="/faq" class="nav-link active">FAQ</a></li>
+          <li><a href="/about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT: Logo & Branding -->
+      <div class="nav-right">
+        <a href="/" class="brand-wrapper" title="MUSICA Home">
+          <div class="brand-text-block" style="text-align: right;">
+            <span class="brand-title">MUSICA</span>
+            <span class="brand-tagline">Musicavibe</span>
+          </div>
+          <div class="brand-logo-container">
+            <img src="/static/images/logo.jpg" alt="MUSICA Logo" class="brand-logo-img">
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- FAQ Header -->
+      <section class="faq-header reveal">
+        <div class="section-tag cyan">Knowledge Base</div>
+        <h1 class="section-title text-gradient">FREQUENTLY ASKED QUESTIONS</h1>
+        <p class="section-subtitle">
+          Explore answers to common questions about how MUSICA works, what our transcription engine achieves, and how we are building the future of music learning.
+        </p>
+      </section>
+
+      <!-- Interactive FAQ Accordion -->
+      <section class="faq-accordion reveal">
+        
+        <!-- Q1 -->
+        <div class="faq-item active">
+          <button class="faq-question" aria-expanded="true">
+            <span>What is MUSICA?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              MUSICA (also known as Musicavibe) is a next-generation music technology platform designed to help musicians turn recorded audio into structured musical notation, understand harmonic arrangements, practice effectively, and master music theory through intelligent software tools.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q2 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What can MUSICA do?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Currently, MUSICA accepts audio files (MP3, WAV, FLAC, etc.) and analyzes their acoustic frequency spectrum to:
+            </p>
+            <ul style="margin: 0.5rem 0 0 1.25rem; line-height: 1.8;">
+              <li>Detect individual notes, pitches, velocities, and note durations.</li>
+              <li>Accurately calculate the tempo (BPM) and harmonic key signature.</li>
+              <li>Generate printable Grand Staff sheet music notation (MusicXML 3.1).</li>
+              <li>Provide an interactive, playable Piano Roll with in-browser polyphonic audio synthesis and scrubber controls.</li>
+              <li>Export Standard MIDI (.mid) and MusicXML files for use in any DAW or scoring software.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Q3 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How does music transcription work?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Transcription involves analyzing continuous sound waves through digital signal processing (DSP) and spectrogram decomposition. MUSICA detects onset energy spikes (when a note is played), calculates the fundamental frequencies (f₀), maps those frequencies to standard chromatic pitches (A0–C8), and aligns them to a rhythmic beat grid.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q4 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Can MUSICA turn a song into sheet music?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Yes. When an audio file is uploaded, MUSICA converts the transcribed notes into standard MusicXML format, which is rendered dynamically in your browser on a dual-stave Grand Staff (Treble and Bass clefs) with measure bars, note durations, and pitch heads. You can print or save the score directly from the app.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q5 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Can I upload my own audio?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Absolutely! You can drag and drop or browse any audio file from your device. Supported formats include WAV, MP3, FLAC, OGG, M4A, AAC, and AIFF up to 50MB. If you don't have a file ready, you can also test the engine instantly using our built-in sample tracks (Für Elise, Pop/Lo-Fi Chords, or Jazz Blues).
+            </p>
+          </div>
+        </div>
+
+        <!-- Q6 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Does MUSICA detect BPM?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Yes. MUSICA features an automated tempo tracker that calculates the beats per minute (BPM) from the rhythmic envelope of your music. During playback, an integrated Beat LED pulses in real time to provide an immediate visual metronome reference.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q7 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What is the Piano Roll?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              The Piano Roll is a graphical music editor interface commonly used in modern Digital Audio Workstations (DAWs). It maps time horizontally and pitch vertically across an 88-key piano keyboard. In MUSICA, the piano roll is interactive: you can scrub through the track, inspect exact pitch names, adjust playback speed, zoom in and out, and hear notes triggered through our custom polyphonic synthesizer.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q8 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Is MUSICA free?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              MUSICA is currently an open prototype built to make music technology accessible to creators, students, and educators. Core transcription, sheet music rendering, and piano roll playback are accessible without charge or required subscription.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Is MUSICA an AI?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              MUSICA combines advanced audio signal processing algorithms, spectral machine intelligence models, and rule-based music theory heuristics to analyze pitch, tempo, and harmony. Our upcoming Music Learning Assistant is being developed with modern generative and multimodal AI technologies.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q10 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What instruments will MUSICA support?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Currently, MUSICA works best on piano, acoustic guitar, clean electric guitar, synthesizer leads, and solo melodic instruments (such as vocals, flute, violin, and saxophone). In our roadmap, we are building AI instrument stem separation to isolate and transcribe multi-instrument ensembles with dedicated tracks for bass, drums, vocals, and harmony.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q11 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>How accurate is transcription?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Transcription accuracy depends on audio clarity, reverb, polyphonic complexity, and background noise. For clear acoustic recordings and solo instruments, MUSICA delivers high fidelity pitch detection. Highly compressed or heavily distorted tracks may produce artifacts, which is why we offer both "Polyphonic" and "Melody Focus" modes to optimize detection for different arrangements.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q12 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Will MUSICA support MIDI?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              MUSICA already supports MIDI! After transcription, you can immediately download a standard `.mid` file containing all detected note onsets, velocities, and durations, allowing you to drag the transcription directly into Ableton Live, Logic Pro, FL Studio, Cubase, or Sibelius.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q13 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>What is the Music Learning Assistant?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              The Music Learning Assistant is our planned AI educational companion. Designed to help musicians learn as well as transcribe, it will listen through your device microphone, identify notes and chords played on real instruments, provide instant practice feedback, and explain music theory concepts such as modal scales, intervals, and harmonic cadences.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q14 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>When will the future features be available?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              Future capabilities — including stem separation, chord progression detection, and the AI Learning Assistant — are currently in active research and prototyping. We are rolling out roadmap updates progressively as each module reaches high musical fidelity.
+            </p>
+          </div>
+        </div>
+
+        <!-- Q15 -->
+        <div class="faq-item">
+          <button class="faq-question" aria-expanded="false">
+            <span>Who is MUSICA made for?</span>
+            <span class="faq-chevron">▼</span>
+          </button>
+          <div class="faq-answer">
+            <p>
+              MUSICA is crafted for music students, instrumentalists, songwriters, music teachers, bedroom producers, and curious musicians of all levels who want to decipher songs faster, practice with greater precision, and understand the music they love without costly or cumbersome software.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- "WHY MUSICA?" Comparison Section -->
+      <section class="why-musica-section reveal">
+        <div class="container">
+          
+          <div style="text-align: center; max-width: 750px; margin: 0 auto 3rem auto;">
+            <div class="section-tag">Vision & Advantages</div>
+            <h2 class="section-title">Why MUSICA?</h2>
+            <p class="section-subtitle" style="margin-bottom: 0;">
+              Rather than claiming to replace musicians or existing industry standards, MUSICA focuses on bringing accessibility, integrated learning, and unified tools into one cohesive environment.
+            </p>
+          </div>
+
+          <div class="comparison-wrapper">
+            <div class="compare-grid">
+              
+              <!-- MUSICA Advantage Card -->
+              <div class="compare-card musica">
+                <span class="compare-badge musica-badge">Our Integrated Vision</span>
+                <h3 class="compare-title">MUSICA Platform</h3>
+                <p class="compare-desc">
+                  Transcription + Learning + Practice + Future AI Assistance, designed with musicians in mind from day one.
+                </p>
+
+                <ul class="compare-points">
+                  <li class="compare-point-item check">
+                    <span class="point-icon" style="color: var(--accent-emerald);">✓</span>
+                    <span><strong>Unified Workflow:</strong> Audio analysis, sheet music generation, and piano roll playback in a single browser window.</span>
+                  </li>
+                  <li class="compare-point-item check">
+                    <span class="point-icon" style="color: var(--accent-emerald);">✓</span>
+                    <span><strong>Built for Learning:</strong> Designed to help musicians understand notes, scales, and rhythm, not just generate files.</span>
+                  </li>
+                  <li class="compare-point-item check">
+                    <span class="point-icon" style="color: var(--accent-emerald);">✓</span>
+                    <span><strong>Accessible & Lightweight:</strong> Runs directly in modern browsers without requiring high-end DAWs or expensive audio gear.</span>
+                  </li>
+                  <li class="compare-point-item check">
+                    <span class="point-icon" style="color: var(--accent-emerald);">✓</span>
+                    <span><strong>Future AI Assistant:</strong> A planned interactive practice partner that listens through your microphone and guides technique.</span>
+                  </li>
+                  <li class="compare-point-item check">
+                    <span class="point-icon" style="color: var(--accent-emerald);">✓</span>
+                    <span><strong>Transparent Architecture:</strong> Clearly distinguishes what works today from future research milestones.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Traditional Tools Card -->
+              <div class="compare-card traditional">
+                <span class="compare-badge trad-badge">Traditional Landscape</span>
+                <h3 class="compare-title">Existing Standalone Tools</h3>
+                <p class="compare-desc">
+                  Traditional desktop transcription utilities, isolated notation editors, and complex standalone plugins.
+                </p>
+
+                <ul class="compare-points">
+                  <li class="compare-point-item cross">
+                    <span class="point-icon" style="color: var(--accent-pink);">✕</span>
+                    <span><strong>Fragmented Software:</strong> Requires bouncing between separate pitch analyzers, DAW plugins, and notation software.</span>
+                  </li>
+                  <li class="compare-point-item cross">
+                    <span class="point-icon" style="color: var(--accent-pink);">✕</span>
+                    <span><strong>Steep Learning Curves:</strong> Cluttered interfaces designed primarily for advanced audio engineers rather than learners.</span>
+                  </li>
+                  <li class="compare-point-item cross">
+                    <span class="point-icon" style="color: var(--accent-pink);">✕</span>
+                    <span><strong>High Financial Barriers:</strong> Expensive recurring subscriptions and proprietary desktop hardware locks.</span>
+                  </li>
+                  <li class="compare-point-item cross">
+                    <span class="point-icon" style="color: var(--accent-pink);">✕</span>
+                    <span><strong>No Integrated Tutoring:</strong> Outputs raw data without explaining music theory, intervals, or performance feedback.</span>
+                  </li>
+                  <li class="compare-point-item cross">
+                    <span class="point-icon" style="color: var(--accent-pink);">✕</span>
+                    <span><strong>Static Results:</strong> Often lacks playable in-browser piano rolls or multi-speed playback synchronization.</span>
+                  </li>
+                </ul>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FAQ CTA -->
+      <section class="reveal" style="text-align: center; padding: 3rem 0 1rem 0;">
+        <h3 style="font-family: var(--font-future); font-size: 1.5rem; color: #fff; margin-bottom: 1rem;">
+          Have audio ready to analyze?
+        </h3>
+        <p style="color: var(--text-muted); margin-bottom: 1.75rem;">
+          Test our transcription engine in seconds with your own track or our demo library.
+        </p>
+        <a href="/transcribe" class="btn btn-primary btn-large">
+          <span>⚡ Launch Transcriber</span>
+        </a>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Site Footer (Large Dark Charcoal, Large MUSICAVIBE Audiowide Text) -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-big-brand">MUSICAVIBE</div>
+      <p class="footer-tagline">Made by Musicians, For Musicians</p>
+      
+      <ul class="footer-nav">
+        <li><a href="/" class="footer-nav-link">Home</a></li>
+        <li><a href="/transcribe" class="footer-nav-link">Transcribe</a></li>
+        <li><a href="/faq" class="footer-nav-link">FAQ</a></li>
+        <li><a href="/about" class="footer-nav-link">About</a></li>
+      </ul>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info-text">
+        MUSICA is an intelligent music technology platform engineered to bridge listening, transcription, theory, and learning.
+      </p>
+      <p class="footer-copy">
+        © 2026 Musicavibe. All rights reserved. Developed with the assistance of Google Antigravity.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
+

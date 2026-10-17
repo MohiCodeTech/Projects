@@ -28,8 +28,28 @@ def allowed_file(filename):
 
 
 @app.route("/")
+@app.route("/index.html")
 def index():
     return render_template("index.html")
+
+
+@app.route("/transcribe")
+@app.route("/transcribe.html")
+def transcribe():
+    return render_template("transcribe.html")
+
+
+@app.route("/faq")
+@app.route("/faq.html")
+def faq():
+    return render_template("faq.html")
+
+
+@app.route("/about")
+@app.route("/about.html")
+def about():
+    return render_template("about.html")
+
 
 
 @app.route("/api/analyze", methods=["POST"])

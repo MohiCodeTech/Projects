@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About MUSICA — The Story Behind Musicavibe</title>
+  <meta name="description" content="Discover the human story and musical vision behind MUSICA, how the problem was found, and the journey of building a modern music technology platform.">
+  
+  <!-- Google Fonts: Audiowide (Headings/Branding) & Inter (Sans-Serif) & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- App Stylesheet -->
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/jpeg" href="/static/images/logo.jpg">
+</head>
+<body>
+
+  <!-- Navigation Bar: Links on LEFT, MUSICA Logo on RIGHT -->
+  <header class="site-header">
+    <div class="container nav-container">
+      
+      <!-- LEFT: Navigation Links -->
+      <nav class="nav-left" aria-label="Main Navigation">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/transcribe" class="nav-link">Transcribe</a></li>
+          <li><a href="/faq" class="nav-link">FAQ</a></li>
+          <li><a href="/about" class="nav-link active">About</a></li>
+        </ul>
+      </nav>
+
+      <!-- RIGHT: Logo & Branding -->
+      <div class="nav-right">
+        <a href="/" class="brand-wrapper" title="MUSICA Home">
+          <div class="brand-text-block" style="text-align: right;">
+            <span class="brand-title">MUSICA</span>
+            <span class="brand-tagline">Musicavibe</span>
+          </div>
+          <div class="brand-logo-container">
+            <img src="/static/images/logo.jpg" alt="MUSICA Logo" class="brand-logo-img">
+          </div>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      
+      <!-- Page Header -->
+      <section class="about-hero reveal">
+        <div class="section-tag cyan">Origin & Vision</div>
+        <h1 class="section-title text-gradient">THE STORY BEHIND MUSICA</h1>
+        <p class="section-subtitle">
+          How personal musical frustration inspired a mission to make audio transcription, music notation, and theory accessible, visual, and intuitive for everyone.
+        </p>
+      </section>
+
+      <!-- Story Narrative Cards -->
+      <section class="story-section">
+        
+        <!-- How the Problem Was Found -->
+        <div class="story-card reveal">
+          <h2 class="story-card-title">
+            <span class="story-icon">🔍</span>
+            <span>How the Problem Was Found</span>
+          </h2>
+          <div class="story-body">
+            <p>
+              Every musician knows the feeling: you hear an inspiring recording, a beautiful chord progression, or an intricate solo, and you desperately want to learn it. But bridging the gap between sound waves hitting your ears and your hands actually playing those notes is notoriously difficult.
+            </p>
+            <p>
+              Traditionally, musicians are forced to rewind a track hundreds of times to isolate rapid notes by ear. If you want to document what you figured out, you have to open complex scoring software and manually type note by note on blank staff lines. If you want to understand the harmonic structure or key signature, you have to consult separate theory guides.
+            </p>
+            
+            <div class="story-callout">
+              "Musicians were constantly juggling three or four fragmented applications: audio slow-down tools, standalone pitch analyzers, notation software, and metronomes — all while confronting steep price tags and steep learning curves."
+            </div>
+
+            <p>
+              This persistent friction led to a clear realization: why isn't there a single, clean, accessible platform that unites these disparate capabilities? A platform where you can simply provide audio, receive instant notation and tempo, inspect the notes on an interactive piano roll, and eventually receive personalized guidance as you practice? That vision became <strong>MUSICA</strong>.
+            </p>
+          </div>
+        </div>
+
+        <!-- Building MUSICA -->
+        <div class="story-card reveal">
+          <h2 class="story-card-title">
+            <span class="story-icon">⚙️</span>
+            <span>Building MUSICA</span>
+          </h2>
+          <div class="story-body">
+            <p>
+              MUSICA began as an ambitious prototype engineered to explore whether advanced audio signal processing and modern web standards could deliver workstation-level music analysis directly inside a web browser without heavy installations or proprietary desktop lock-in.
+            </p>
+            <p>
+              To bring this technical architecture to life, the project was developed with the help of <strong>Google Antigravity</strong>, which assisted with the coding, development process, experimentation and implementation of ideas. Antigravity served as an advanced technical pair programmer, helping structure signal processing pipelines, optimize real-time Web Audio synthesis, and design resilient full-stack workflows.
+            </p>
+            
+            <div class="story-callout">
+              "While intelligent tools accelerated development, the core concept, problem identification, musical vision, and product direction remained centered around the human creator and the real-world needs of practicing musicians."
+            </div>
+
+            <p>
+              Today, MUSICA stands as a functioning proof of what modern music technology should feel like: fast, visually captivating, deeply educational, and built with genuine empathy for anyone striving to master the art of music.
+            </p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Vertical Journey Timeline -->
+      <section class="journey-section reveal">
+        <div style="text-align: center; max-width: 750px; margin: 0 auto 3.5rem auto;">
+          <div class="section-tag">Milestones & Progress</div>
+          <h2 class="section-title">THE JOURNEY</h2>
+          <p class="section-subtitle" style="margin-bottom: 0;">
+            A chronological timeline of how MUSICA evolved from an initial concept into a full-featured music technology platform.
+          </p>
+        </div>
+
+        <div class="timeline-container">
+          
+          <!-- Step 1 -->
+          <div class="timeline-item reveal delay-1">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-step-badge">Stage 01</div>
+              <h3 class="timeline-title">Identifying the Problem</h3>
+              <p class="timeline-desc">
+                Experiencing firsthand the friction of manual ear-transcription, tedious notation entry, and expensive fragmented software for students and indie musicians.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="timeline-item reveal delay-2">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-step-badge">Stage 02</div>
+              <h3 class="timeline-title">Developing the Idea</h3>
+              <p class="timeline-desc">
+                Formulating the concept of an integrated music platform uniting transcription, playable piano rolls, sheet music generation, and interactive music theory education.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="timeline-item reveal delay-3">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-step-badge">Stage 03</div>
+              <h3 class="timeline-title">Building the First Prototype</h3>
+              <p class="timeline-desc">
+                Setting up the foundational architecture with Python, Flask, and Web Audio, validating audio upload pipelines and spectral spectrogram analysis.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="timeline-item reveal delay-1">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-step-badge">Stage 04</div>
+              <h3 class="timeline-title">Creating Music Transcription</h3>
+              <p class="timeline-desc">
+                Engineering multi-pitch detection algorithms, frequency-to-pitch mapping, note onset detection, and direct MusicXML and standard MIDI file exportation.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="timeline-item reveal delay-2">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-step-badge">Stage 05</div>
+              <h3 class="timeline-title">Adding BPM Detection</h3>
+              <p class="timeline-desc">
+                Implementing automated tempo calculation via spectral onset envelopes and integrating a real-time pulsing beat LED indicator to visually mirror the musical pulse.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="timeline-item reveal delay-3">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-step-badge">Stage 06</div>
+              <h3 class="timeline-title">Adding Piano Roll & Web Audio Playback</h3>
+              <p class="timeline-desc">
+                Constructing an interactive HTML5 canvas piano roll with scrubber playhead, piano keyboard sidebar, and a custom multi-oscillator polyphonic synthesizer engine.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 7 -->
+          <div class="timeline-item reveal delay-1">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-step-badge">Stage 07</div>
+              <h3 class="timeline-title">Planning the Music Learning Assistant</h3>
+              <p class="timeline-desc">
+                Architecting the future AI learning assistant to listen through microphones, identify chords and notes in real time, and guide beginners through music theory concepts.
+              </p>
+            </div>
+          </div>
+
+          <!-- Step 8 -->
+          <div class="timeline-item reveal delay-2">
+            <div class="timeline-dot"></div>
+            <div class="timeline-card">
+              <div class="timeline-step-badge">Stage 08</div>
+              <h3 class="timeline-title">Future Development & Beyond</h3>
+              <p class="timeline-desc">
+                Expanding research into AI instrument stem separation, automated chord analysis, arrangement tools, and deep Digital Audio Workstation integration.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Bottom Navigation CTA -->
+      <section class="reveal" style="text-align: center; padding: 2rem 0 1rem 0;">
+        <div class="glass-card" style="padding: 3.5rem 2rem;">
+          <div class="section-tag cyan">Try It In Action</div>
+          <h2 class="section-title text-gradient">Experience MUSICA Firsthand</h2>
+          <p class="section-subtitle" style="margin-bottom: 2rem;">
+            See how the platform translates acoustic audio into clear musical notation and interactive piano roll playback.
+          </p>
+          <a href="/transcribe" class="btn btn-primary btn-large">
+            <span>⚡ Go to Transcribe Page</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Site Footer (Large Dark Charcoal, Large MUSICAVIBE Audiowide Text) -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-big-brand">MUSICAVIBE</div>
+      <p class="footer-tagline">Made by Musicians, For Musicians</p>
+      
+      <ul class="footer-nav">
+        <li><a href="/" class="footer-nav-link">Home</a></li>
+        <li><a href="/transcribe" class="footer-nav-link">Transcribe</a></li>
+        <li><a href="/faq" class="footer-nav-link">FAQ</a></li>
+        <li><a href="/about" class="footer-nav-link">About</a></li>
+      </ul>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info-text">
+        MUSICA is an intelligent music technology platform engineered to bridge listening, transcription, theory, and learning.
+      </p>
+      <p class="footer-copy">
+        © 2026 Musicavibe. All rights reserved. Developed with the assistance of Google Antigravity.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
+
