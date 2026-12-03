@@ -1,0 +1,34 @@
+{
+  "app_name": "MUSICA",
+  "current_version": "2.0.0",
+  "release_tag": "v2.0.0",
+  "release_date": "2026-12-03",
+  "platform": "Windows 10 & Windows 11 (64-bit)",
+  "installer_filename": "MUSICA-Setup.exe",
+  "github_repo": "MohiCodeTech/Projects",
+  "use_github_release": false,
+  "github_release_url": "https://github.com/MohiCodeTech/Projects/releases/download/v2.0.0/MUSICA-Setup.exe",
+  "local_installer_paths": [
+    "releases/MUSICA-Setup.exe",
+    "dist/installer/MUSICA-Setup.exe"
+  ],
+  "portable_zip_paths": [
+    "releases/MUSICA-Portable-Win64.zip",
+    "dist/MUSICA-Portable-Win64.zip"
+  ],
+  "releases": [
+    {
+      "version": "MUSICA v2.0",
+      "tag": "v2.0.0",
+      "date": "2026-12-03",
+      "notes": [
+        "Standalone offline-first Windows desktop application (PyWebView + local 127.0.0.1 engine)",
+        "Upgraded pitch, onset, duration, and BPM transcription accuracy",
+        "Music sheet difficulty presets (Easy, Normal, Hard) & manual controls",
+        "Vector PDF sheet music export & Piano Roll MP4 video export",
+        "10 supported instruments with clefs, transposition, and Guitar TAB",
+        "Local project management and customizable settings"
+      ]
+    }
+  ]
+}

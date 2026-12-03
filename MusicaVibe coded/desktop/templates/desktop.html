@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSICA {{ app_version }} — Windows Desktop Studio</title>
+  <link rel="stylesheet" href="/static/css/desktop.css">
+  <script src="/static/vendor/opensheetmusicdisplay.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo-box">
+          <img src="/static/images/logo.jpg" alt="MUSICA Logo">
+        </div>
+        <div>
+          <div class="brand-name">MUSICA</div>
+          <div class="brand-sub">Desktop Studio</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Desktop Navigation">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">🏠</span><span>Home / Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="transcribe">
+          <span class="nav-icon">⚡</span><span>Transcribe</span>
+        </button>
+        <button class="nav-item" data-view="sheets">
+          <span class="nav-icon">🎼</span><span>Music Sheets</span>
+        </button>
+        <button class="nav-item" data-view="pianoroll">
+          <span class="nav-icon">🎹</span><span>Piano Roll</span>
+        </button>
+        <button class="nav-item" data-view="projects">
+          <span class="nav-icon">📁</span><span>Saved Projects</span>
+        </button>
+        <button class="nav-item" data-view="settings">
+          <span class="nav-icon">⚙️</span><span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="privacy-pill" title="All audio processing happens locally on your PC">
+          <span>🔒</span><span>100% Offline &amp; Local</span>
+        </div>
+        <div class="version-label">MUSICA v{{ app_version }} • Windows</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="workspace-main">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="view-heading" id="topbar-title">Home / Dashboard</h1>
+          <span class="active-project-badge" id="active-track-badge" style="display:none;">No track loaded</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-sm" id="btn-save-project" disabled title="Save Current Project (Ctrl+S)">💾 Save Project</button>
+          <button class="btn btn-cyan btn-sm" id="btn-quick-pdf" disabled title="Export Music Sheet as PDF (Ctrl+P)">📄 Export PDF</button>
+        </div>
+      </header>
+
+      <!-- Scrollable View Container -->
+      <main class="view-container">
+
+        <!-- 1. DASHBOARD VIEW -->
+        <section id="view-dashboard" class="view-panel active">
+          <div class="card dash-hero">
+            <div>
+              <h2 style="font-family:var(--font-future); font-size:1.55rem; margin-bottom:0.45rem;">
+                Welcome to MUSICA {{ app_version }}
+              </h2>
+              <p style="color:var(--text-muted); max-width:600px; font-size:0.93rem;">
+                Offline-first Windows music transcription studio. Convert audio recordings into sheet music, playable piano rolls, MIDI, MusicXML, PDF scores, and MP4 videos locally on your PC.
+              </p>
+            </div>
+            <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+              <button class="btn btn-primary" id="dash-go-transcribe">⚡ New Transcription</button>
+              <button class="btn" id="dash-go-projects">📁 Browse Projects</button>
+            </div>
+          </div>
+
+          <div class="stats-row">
+            <div class="stat-box">
+              <div class="stat-label">Saved Projects</div>
+              <div class="stat-val" id="stat-total-projects">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Favorite Sheets</div>
+              <div class="stat-val" id="stat-favorites" style="color:var(--accent-pink);">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Active BPM</div>
+              <div class="stat-val" id="stat-bpm" style="color:var(--accent-cyan);">—</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Active Key</div>
+              <div class="stat-val" id="stat-key" style="color:var(--accent-primary);">—</div>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div class="card">
+              <div class="card-title">🕒 Recently Transcribed Songs</div>
+              <div id="dash-recent-list" style="display:flex; flex-direction:column; gap:0.6rem;">
+                <p style="color:var(--text-dim); font-size:0.88rem;">No recent transcriptions yet. Start by uploading an audio file or running a demo track.</p>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">⭐ Favorite Music Sheets</div>
+              <div id="dash-favorites-list" style="display:flex; flex-direction:column; gap:0.6rem;">
+                <p style="color:var(--text-dim); font-size:0.88rem;">Star any saved project to keep your favorite music sheets pinned here.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. TRANSCRIBE VIEW -->
+        <section id="view-transcribe" class="view-panel">
+          <div class="card">
+            <div class="upload-zone" id="dropzone">
+              <div class="upload-icon">🎧</div>
+              <h2 style="font-family:var(--font-future); font-size:1.25rem; margin-bottom:0.35rem;">
+                Drop your audio file here, or click to browse
+              </h2>
+              <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:0.5rem;">
+                Processed 100% locally on your computer — nothing is uploaded externally
+              </p>
+              <p style="font-size:0.78rem; color:var(--text-dim); font-family:var(--font-mono);">
+                WAV • MP3 • FLAC • OGG • M4A • AAC • AIFF • WMA
+              </p>
+              <input type="file" id="file-input" accept="audio/*" style="display:none;">
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;">
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                <span style="font-size:0.82rem; color:var(--text-muted); font-weight:600;">Built-in Offline Samples:</span>
+                <button class="btn btn-sm sample-btn" data-sample="sample_classical_fur_elise.wav">🎹 Für Elise</button>
+                <button class="btn btn-sm sample-btn" data-sample="sample_lofi_chords.wav">🎸 Lo-Fi Chords</button>
+                <button class="btn btn-sm sample-btn" data-sample="sample_jazz_blues.wav">🎷 Jazz Blues</button>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-native-pick">📂 Browse Windows File...</button>
+            </div>
+
+            <!-- Transcription Options -->
+            <div class="controls-grid">
+              <div class="field-group">
+                <span class="field-label">Transcription Mode</span>
+                <div class="segmented" id="seg-mode">
+                  <button class="seg-btn active" data-val="polyphonic">✨ Polyphonic</button>
+                  <button class="seg-btn" data-val="melody">🎤 Melody Focus</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <span class="field-label">Sheet Difficulty</span>
+                <div class="segmented" id="seg-difficulty">
+                  <button class="seg-btn" data-val="easy">Easy</button>
+                  <button class="seg-btn active" data-val="normal">Normal</button>
+                  <button class="seg-btn" data-val="hard">Hard</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="sel-instrument">Target Instrument</label>
+                <select class="select" id="sel-instrument"></select>
+              </div>
+
+              <div class="field-group" id="pitch-mode-group" style="display:none;">
+                <span class="field-label">Transposition View</span>
+                <div class="segmented" id="seg-pitch-mode">
+                  <button class="seg-btn active" data-val="written">Written Pitch</button>
+                  <button class="seg-btn" data-val="concert">Concert Pitch</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Guitar TAB option -->
+            <div id="guitar-tab-option" style="display:none; margin-top:0.8rem;">
+              <label style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.86rem; cursor:pointer;">
+                <input type="checkbox" id="chk-guitar-tab"> Include Guitar Tablature (TAB) Staff
+              </label>
+            </div>
+
+            <!-- Advanced Manual Controls -->
+            <details class="advanced-panel">
+              <summary style="cursor:pointer; font-size:0.85rem; font-weight:600; color:var(--accent-cyan);">
+                🎛️ Advanced Manual Controls (Sensitivity, Density, Rhythm Grid)
+              </summary>
+              <div class="controls-grid" style="margin-top:0.9rem;">
+                <div class="field-group">
+                  <label class="field-label" for="rng-sensitivity">Detection Sensitivity: <span id="lbl-sensitivity">0.55</span></label>
+                  <input type="range" id="rng-sensitivity" min="0.15" max="0.95" step="0.05" value="0.55">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="rng-density">Note Density: <span id="lbl-density">Auto</span></label>
+                  <input type="range" id="rng-density" min="0.20" max="1.00" step="0.05" value="0.85">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="rng-simplification">Simplification Strength: <span id="lbl-simplification">Auto</span></label>
+                  <input type="range" id="rng-simplification" min="0.00" max="1.00" step="0.05" value="0.35">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sel-grid">Rhythmic Grid</label>
+                  <select class="select" id="sel-grid">
+                    <option value="">Preset Default</option>
+                    <option value="quarter">Quarter Notes (Simplest)</option>
+                    <option value="eighth">Eighth Notes</option>
+                    <option value="sixteenth">Sixteenth Notes</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <!-- Real-Time Transcription Timer & Stage Progress -->
+          <div class="card progress-box" id="progress-card">
+            <div class="progress-header">
+              <div>
+                <h3 id="progress-stage-label" style="font-family:var(--font-future); font-size:1.1rem; color:var(--accent-cyan);">
+                  Loading audio...
+                </h3>
+                <p id="progress-detail" style="font-size:0.86rem; color:var(--text-muted); margin-top:0.2rem;">
+                  Preparing local DSP pipeline
+                </p>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.75rem;">
+                <span class="timer-badge" id="progress-timer">00:00.0</span>
+                <button class="btn btn-danger btn-sm" id="btn-cancel-job">✕ Cancel</button>
+              </div>
+            </div>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            </div>
+            <div class="stages-list" id="stages-list">
+              <span class="stage-chip" data-stage="loading">1. Loading audio</span>
+              <span class="stage-chip" data-stage="analysis">2. Audio analysis</span>
+              <span class="stage-chip" data-stage="bpm">3. BPM &amp; key</span>
+              <span class="stage-chip" data-stage="notes">4. Note detection</span>
+              <span class="stage-chip" data-stage="sheet">5. Music sheet</span>
+              <span class="stage-chip" data-stage="pianoroll">6. Piano roll</span>
+            </div>
+          </div>
+
+          <!-- Active Transcription Summary Banner -->
+          <div class="card" id="transcribe-summary-card" style="display:none;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <div style="font-size:0.78rem; color:var(--accent-emerald); font-weight:700; text-transform:uppercase;">
+                  ✓ Transcription Complete (<span id="sum-time">0.0s</span>)
+                </div>
+                <h3 id="sum-title" style="font-family:var(--font-future); font-size:1.25rem; margin:0.2rem 0;">Track</h3>
+                <div style="font-family:var(--font-mono); font-size:0.85rem; color:var(--text-muted);">
+                  Detected BPM: <strong id="sum-bpm">120</strong> • Key: <strong id="sum-key">C Major</strong> • Notes: <strong id="sum-notes">0</strong> • Duration: <strong id="sum-dur">0s</strong>
+                </div>
+              </div>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btn-view-sheet-now">🎼 Open Music Sheet</button>
+                <button class="btn btn-cyan" id="btn-view-roll-now">🎹 Open Piano Roll</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. MUSIC SHEETS VIEW -->
+        <section id="view-sheets" class="view-panel">
+          <div class="card" id="sheet-empty-state">
+            <p style="color:var(--text-muted);">No music sheet loaded yet. Transcribe an audio file or open a saved project to view and export sheet music.</p>
+          </div>
+
+          <div id="sheet-workspace" style="display:none;">
+            <div class="card" style="padding:1rem 1.25rem;">
+              <div class="sheet-toolbar">
+                <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+                  <span class="field-label">Difficulty:</span>
+                  <div class="segmented" id="sheet-seg-diff">
+                    <button class="seg-btn" data-val="easy">Easy</button>
+                    <button class="seg-btn active" data-val="normal">Normal</button>
+                    <button class="seg-btn" data-val="hard">Hard</button>
+                  </div>
+                  <select class="select" id="sheet-sel-inst" style="padding:0.4rem 0.6rem;"></select>
+                  <button class="btn btn-sm" id="btn-sheet-pitch-toggle" style="display:none;">Written Pitch</button>
+                  <label id="lbl-sheet-tab" style="display:none; align-items:center; gap:0.35rem; font-size:0.82rem; cursor:pointer;">
+                    <input type="checkbox" id="chk-sheet-tab"> TAB
+                  </label>
+                  <button class="btn btn-sm" id="btn-reset-original" title="Restore original unmodified transcription">↺ Original</button>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+                  <button class="btn btn-sm" id="btn-sheet-zoom-out">🔍-</button>
+                  <span id="lbl-sheet-zoom" style="font-family:var(--font-mono); font-size:0.8rem;">100%</span>
+                  <button class="btn btn-sm" id="btn-sheet-zoom-in">🔍+</button>
+                  <button class="btn btn-primary btn-sm" id="btn-export-pdf">📄 Export PDF</button>
+                  <button class="btn btn-cyan btn-sm" id="btn-export-musicxml">🎼 MusicXML</button>
+                  <button class="btn btn-sm" id="btn-export-midi">📥 MIDI</button>
+                </div>
+              </div>
+              <div id="sheet-instrument-note" style="font-size:0.8rem; color:var(--text-muted);"></div>
+            </div>
+
+            <div class="sheet-paper">
+              <div id="osmd-target"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. PIANO ROLL VIEW -->
+        <section id="view-pianoroll" class="view-panel">
+          <div class="card" id="roll-empty-state">
+            <p style="color:var(--text-muted);">No piano roll loaded yet. Transcribe an audio file or open a saved project to play and inspect notes.</p>
+          </div>
+
+          <div id="roll-workspace" style="display:none;">
+            <div class="transport-bar">
+              <div class="transport-group">
+                <button class="icon-btn play" id="btn-play" title="Play / Pause (Space)">▶</button>
+                <button class="icon-btn" id="btn-stop" title="Stop (Esc)">⏹</button>
+                <button class="icon-btn" id="btn-loop" title="Loop Playback">🔁</button>
+                <button class="icon-btn" id="btn-metronome" title="Metronome On/Off">🥁</button>
+                <span class="beat-led" id="beat-led"></span>
+                <span id="time-readout" style="font-family:var(--font-mono); font-size:0.86rem; color:var(--accent-cyan); margin-left:0.3rem;">0:00.0 / 0:00.0</span>
+              </div>
+
+              <div class="transport-group">
+                <div class="segmented" id="seg-audio-src">
+                  <button class="seg-btn active" data-val="synth">🎹 Synth</button>
+                  <button class="seg-btn" data-val="audio">🎧 Original</button>
+                  <button class="seg-btn" data-val="both">🔀 Both</button>
+                </div>
+
+                <select class="select" id="sel-synth-preset" title="Synthesizer Sound" style="padding:0.35rem 0.55rem; font-size:0.8rem;">
+                  <option value="acoustic_piano">Acoustic Piano</option>
+                  <option value="electric_keys">Electric Keys</option>
+                  <option value="warm_pad">Warm Pad</option>
+                </select>
+              </div>
+
+              <div class="transport-group">
+                <span style="font-size:0.78rem; color:var(--text-muted);">Play BPM:</span>
+                <input type="number" id="inp-play-bpm" class="input" min="30" max="260" step="1" value="120" style="width:68px; padding:0.3rem 0.45rem; font-size:0.82rem;">
+                <button class="btn btn-sm" id="btn-reset-bpm" title="Reset playback tempo to original detected BPM">↺</button>
+
+                <button class="icon-btn" id="btn-roll-zoom-out" title="Zoom Out">🔍-</button>
+                <button class="icon-btn" id="btn-roll-zoom-in" title="Zoom In">🔍+</button>
+                <button class="icon-btn" id="btn-mute" title="Mute">🔊</button>
+                <input type="range" id="rng-volume" min="0" max="1" step="0.05" value="0.8" style="width:66px;">
+                <button class="btn btn-cyan btn-sm" id="btn-export-mp4" title="Export Piano Roll as MP4 Video">🎬 Export MP4</button>
+              </div>
+            </div>
+
+            <div class="pianoroll-viewport">
+              <div class="keyboard-sidebar" id="keyboard-sidebar"></div>
+              <div class="pianoroll-canvas-scroll" id="pianoroll-scroll">
+                <canvas id="pianoroll-canvas"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. SAVED PROJECTS VIEW -->
+        <section id="view-projects" class="view-panel">
+          <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+              <div style="display:flex; gap:0.6rem; align-items:center; flex:1; min-width:220px;">
+                <input type="text" class="input" id="inp-project-search" placeholder="Search saved projects by title, key, or tag..." style="flex:1;">
+                <div class="segmented" id="seg-project-filter">
+                  <button class="seg-btn active" data-val="all">All</button>
+                  <button class="seg-btn" data-val="favorites">⭐ Favorites</button>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-sm" id="btn-refresh-projects">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="projects-list" id="projects-grid"></div>
+        </section>
+
+        <!-- 6. SETTINGS VIEW -->
+        <section id="view-settings" class="view-panel">
+          <div class="settings-grid">
+            <!-- Appearance -->
+            <div class="card">
+              <div class="card-title">🎨 Appearance</div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-theme">Theme</label>
+                <select class="select" id="set-theme">
+                  <option value="dark">Dark (Cyber Studio)</option>
+                  <option value="light">Light</option>
+                  <option value="system">System Default</option>
+                </select>
+              </div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-accent">Accent Color</label>
+                <input type="color" id="set-accent" value="#8b5cf6" style="width:64px; height:34px; border:none; background:transparent; cursor:pointer;">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="set-scale">Interface Scale (<span id="lbl-set-scale">100%</span>)</label>
+                <input type="range" id="set-scale" min="0.85" max="1.20" step="0.05" value="1.0">
+              </div>
+            </div>
+
+            <!-- Transcription Defaults -->
+            <div class="card">
+              <div class="card-title">🎼 Transcription Defaults</div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-def-difficulty">Default Difficulty</label>
+                <select class="select" id="set-def-difficulty">
+                  <option value="easy">Easy</option>
+                  <option value="normal">Normal</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-def-instrument">Default Instrument</label>
+                <select class="select" id="set-def-instrument"></select>
+              </div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-def-pitch">Default Pitch Mode</label>
+                <select class="select" id="set-def-pitch">
+                  <option value="written">Written Pitch (Transposing)</option>
+                  <option value="concert">Concert Pitch</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="set-def-sensitivity">Default Sensitivity (<span id="lbl-set-sens">0.55</span>)</label>
+                <input type="range" id="set-def-sensitivity" min="0.15" max="0.95" step="0.05" value="0.55">
+              </div>
+            </div>
+
+            <!-- Playback Defaults -->
+            <div class="card">
+              <div class="card-title">🔊 Playback Defaults</div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-def-synth">Default Synth Sound</label>
+                <select class="select" id="set-def-synth">
+                  <option value="acoustic_piano">Acoustic Piano</option>
+                  <option value="electric_keys">Electric Keys</option>
+                  <option value="warm_pad">Warm Pad</option>
+                </select>
+              </div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-def-volume">Default Volume (<span id="lbl-set-vol">80%</span>)</label>
+                <input type="range" id="set-def-volume" min="0" max="1" step="0.05" value="0.8">
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
+                  <input type="checkbox" id="set-def-metronome"> Metronome enabled by default
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
+                  <input type="checkbox" id="set-def-loop"> Loop playback by default
+                </label>
+              </div>
+            </div>
+
+            <!-- General & Storage -->
+            <div class="card">
+              <div class="card-title">💾 General &amp; Local Storage</div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-save-dir">Default Export Folder</label>
+                <div style="display:flex; gap:0.4rem;">
+                  <input type="text" class="input" id="set-save-dir" style="flex:1;">
+                  <button class="btn btn-sm" id="btn-browse-save-dir">Browse</button>
+                </div>
+              </div>
+              <div class="field-group" style="margin-bottom:0.85rem;">
+                <label class="field-label" for="set-startup-view">Startup Page</label>
+                <select class="select" id="set-startup-view">
+                  <option value="dashboard">Home / Dashboard</option>
+                  <option value="transcribe">Transcribe</option>
+                  <option value="projects">Saved Projects</option>
+                </select>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:0.5rem; margin-bottom:1rem;">
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
+                  <input type="checkbox" id="set-auto-save"> Automatically save new transcriptions
+                </label>
+                <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.88rem; cursor:pointer;">
+                  <input type="checkbox" id="set-notifications"> Show completion notifications
+                </label>
+              </div>
+              <div style="font-size:0.78rem; color:var(--text-dim); font-family:var(--font-mono); margin-bottom:0.85rem;">
+                Shortcuts: Space = Play/Pause • Esc = Stop • Ctrl+S = Save • Ctrl+P = Export PDF
+              </div>
+              <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+                <button class="btn btn-danger" id="btn-reset-settings">Reset Defaults</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="/static/js/desktop_synth.js"></script>
+  <script src="/static/js/desktop_pianoroll.js"></script>
+  <script src="/static/js/desktop_app.js"></script>
+</body>
+</html>

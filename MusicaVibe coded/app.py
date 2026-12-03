@@ -1,164 +1,167 @@
 """
-Musica AI Vibe - Main Flask Application
-Web server providing music upload, BPM/tempo detection, sheet music rendering,
-interactive playable piano roll, and MIDI/MusicXML export.
+MUSICA / Musicavibe - Official Website Flask Server
+Presents MUSICA, its features, FAQ, About story, and the official Windows Download page.
+Music transcription now runs locally inside the standalone MUSICA Windows Desktop App.
 """
 
+import hashlib
+import json
 import os
-import shutil
-import uuid
-from flask import Flask, request, jsonify, render_template, send_from_directory, send_file
-from werkzeug.utils import secure_filename
-from transcriber import transcribe_audio
+from flask import Flask, redirect, render_template, send_file, url_for, abort
 
 app = Flask(__name__)
-app.config['MAX_CONTENT_LENGTH'] = 50 * 1024 * 1024  # 50 MB max upload
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-UPLOAD_DIR = os.path.join(BASE_DIR, "uploads")
-SAMPLES_DIR = os.path.join(BASE_DIR, "static", "samples")
+RELEASE_CONFIG_PATH = os.path.join(BASE_DIR, "release_config.json")
 
-os.makedirs(UPLOAD_DIR, exist_ok=True)
-os.makedirs(SAMPLES_DIR, exist_ok=True)
 
-ALLOWED_EXTENSIONS = {'wav', 'mp3', 'ogg', 'flac', 'm4a', 'aac', 'aiff', 'wma'}
+def _format_size(num_bytes):
+    if not num_bytes or num_bytes <= 0:
+        return "Not yet built"
+    mb = num_bytes / (1024.0 * 1024.0)
+    return f"{mb:.1f} MB ({num_bytes:,} bytes)"
 
-def allowed_file(filename):
-    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+
+def _file_sha256(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_release_info():
+    """Load release metadata and check whether a genuine Windows installer exists."""
+    cfg = {
+        "app_name": "MUSICA",
+        "current_version": "2.0.0",
+        "release_tag": "v2.0.0",
+        "release_date": "2026-12-03",
+        "platform": "Windows 10 & Windows 11 (64-bit)",
+        "installer_filename": "MUSICA-Setup.exe",
+        "use_github_release": False,
+        "github_release_url": "",
+        "local_installer_paths": ["releases/MUSICA-Setup.exe"],
+        "portable_zip_paths": ["releases/MUSICA-Portable-Win64.zip"],
+        "releases": [],
+    }
+    if os.path.exists(RELEASE_CONFIG_PATH):
+        try:
+            with open(RELEASE_CONFIG_PATH, "r", encoding="utf-8") as f:
+                cfg.update(json.load(f))
+        except Exception:
+            pass
+
+    found_installer = None
+    for rel_path in cfg.get("local_installer_paths", []):
+        abs_p = os.path.join(BASE_DIR, rel_path)
+        if os.path.isfile(abs_p) and os.path.getsize(abs_p) > 0:
+            found_installer = abs_p
+            break
+
+    found_portable = None
+    for rel_path in cfg.get("portable_zip_paths", []):
+        abs_p = os.path.join(BASE_DIR, rel_path)
+        if os.path.isfile(abs_p) and os.path.getsize(abs_p) > 0:
+            found_portable = abs_p
+            break
+
+    installer_size_bytes = os.path.getsize(found_installer) if found_installer else 0
+    installer_sha256 = _file_sha256(found_installer) if found_installer else None
+    use_github = bool(cfg.get("use_github_release") and cfg.get("github_release_url"))
+
+    if use_github:
+        download_url = cfg["github_release_url"]
+        download_available = True
+        download_source = "GitHub Releases"
+    elif found_installer:
+        download_url = url_for("download_windows_installer")
+        download_available = True
+        download_source = "Direct Installer Package"
+    else:
+        download_url = None
+        download_available = False
+        download_source = "Not Published"
+
+    cfg["download_available"] = download_available
+    cfg["download_url"] = download_url
+    cfg["download_source"] = download_source
+    cfg["local_installer_path"] = found_installer
+    cfg["installer_size_display"] = _format_size(installer_size_bytes)
+    cfg["installer_sha256"] = installer_sha256
+    cfg["portable_available"] = bool(found_portable)
+    cfg["portable_path"] = found_portable
+    cfg["portable_size_display"] = _format_size(os.path.getsize(found_portable)) if found_portable else None
+    return cfg
 
 
 @app.route("/")
 @app.route("/index.html")
 def index():
-    return render_template("index.html")
+    release = load_release_info()
+    return render_template("index.html", release=release)
+
+
+@app.route("/download")
+@app.route("/download.html")
+def download():
+    release = load_release_info()
+    return render_template("download.html", release=release)
+
+
+@app.route("/download/windows/MUSICA-Setup.exe")
+def download_windows_installer():
+    release = load_release_info()
+    installer_path = release.get("local_installer_path")
+    if not installer_path or not os.path.isfile(installer_path):
+        abort(404, description="MUSICA-Setup.exe has not been built or published yet.")
+    return send_file(
+        installer_path,
+        as_attachment=True,
+        download_name=release.get("installer_filename", "MUSICA-Setup.exe"),
+        mimetype="application/vnd.microsoft.portable-executable",
+    )
+
+
+@app.route("/download/windows/MUSICA-Portable-Win64.zip")
+def download_windows_portable():
+    release = load_release_info()
+    portable_path = release.get("portable_path")
+    if not portable_path or not os.path.isfile(portable_path):
+        abort(404, description="Portable package is not available.")
+    return send_file(
+        portable_path,
+        as_attachment=True,
+        download_name="MUSICA-Portable-Win64.zip",
+        mimetype="application/zip",
+    )
 
 
 @app.route("/transcribe")
 @app.route("/transcribe.html")
-def transcribe():
-    return render_template("transcribe.html")
+def transcribe_redirect():
+    """Redirect legacy web transcription links to the official Windows Download page."""
+    return redirect(url_for("download"))
 
 
 @app.route("/faq")
 @app.route("/faq.html")
 def faq():
-    return render_template("faq.html")
+    release = load_release_info()
+    return render_template("faq.html", release=release)
 
 
 @app.route("/about")
 @app.route("/about.html")
 def about():
-    return render_template("about.html")
-
-
-
-@app.route("/api/analyze", methods=["POST"])
-def analyze():
-    if "audio" not in request.files:
-        return jsonify({"error": "No audio file provided in request."}), 400
-        
-    file = request.files["audio"]
-    if file.filename == "":
-        return jsonify({"error": "No file selected."}), 400
-        
-    if not allowed_file(file.filename):
-        return jsonify({"error": f"Unsupported file type. Allowed: {', '.join(ALLOWED_EXTENSIONS)}"}), 400
-
-    mode = request.form.get("mode", "polyphonic")
-    if mode not in ["polyphonic", "melody"]:
-        mode = "polyphonic"
-
-    # Generate safe unique filename
-    original_name = secure_filename(file.filename)
-    unique_id = uuid.uuid4().hex[:8]
-    ext = original_name.rsplit('.', 1)[1].lower()
-    save_filename = f"{unique_id}_{original_name}"
-    save_path = os.path.join(UPLOAD_DIR, save_filename)
-    
-    file.save(save_path)
-    
-    try:
-        result = transcribe_audio(save_path, output_dir=UPLOAD_DIR, mode=mode)
-        
-        # Read MusicXML content directly for instant frontend rendering
-        musicxml_path = os.path.join(UPLOAD_DIR, result["musicxml_file"])
-        with open(musicxml_path, "r", encoding="utf-8") as f:
-            musicxml_content = f.read()
-            
-        result["status"] = "success"
-        result["musicxml_content"] = musicxml_content
-        result["audio_url"] = f"/uploads/{result['audio_file']}"
-        result["midi_url"] = f"/api/download/midi/{result['midi_file']}"
-        result["musicxml_url"] = f"/api/download/musicxml/{result['musicxml_file']}"
-        
-        return jsonify(result)
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-        return jsonify({"error": f"Transcription error: {str(e)}"}), 500
-
-
-@app.route("/api/analyze-sample", methods=["POST"])
-def analyze_sample():
-    data = request.get_json() or {}
-    sample_name = data.get("sample", "sample_classical_fur_elise.wav")
-    mode = data.get("mode", "polyphonic")
-    
-    sample_path = os.path.join(SAMPLES_DIR, sample_name)
-    if not os.path.exists(sample_path):
-        return jsonify({"error": f"Sample not found: {sample_name}"}), 404
-        
-    unique_id = uuid.uuid4().hex[:8]
-    dest_filename = f"sample_{unique_id}_{sample_name}"
-    dest_path = os.path.join(UPLOAD_DIR, dest_filename)
-    shutil.copyfile(sample_path, dest_path)
-    
-    try:
-        result = transcribe_audio(dest_path, output_dir=UPLOAD_DIR, mode=mode)
-        
-        musicxml_path = os.path.join(UPLOAD_DIR, result["musicxml_file"])
-        with open(musicxml_path, "r", encoding="utf-8") as f:
-            musicxml_content = f.read()
-            
-        result["status"] = "success"
-        result["musicxml_content"] = musicxml_content
-        result["audio_url"] = f"/uploads/{result['audio_file']}"
-        result["midi_url"] = f"/api/download/midi/{result['midi_file']}"
-        result["musicxml_url"] = f"/api/download/musicxml/{result['musicxml_file']}"
-        
-        return jsonify(result)
-    except Exception as e:
-        import traceback
-        traceback.print_exc()
-        return jsonify({"error": f"Sample transcription error: {str(e)}"}), 500
-
-
-@app.route("/uploads/<path:filename>")
-def serve_upload(filename):
-    return send_from_directory(UPLOAD_DIR, filename)
-
-
-@app.route("/api/download/midi/<filename>")
-def download_midi(filename):
-    safe_name = secure_filename(filename)
-    path = os.path.join(UPLOAD_DIR, safe_name)
-    if not os.path.exists(path):
-        return "File not found", 404
-    return send_file(path, as_attachment=True, download_name=safe_name, mimetype="audio/midi")
-
-
-@app.route("/api/download/musicxml/<filename>")
-def download_musicxml(filename):
-    safe_name = secure_filename(filename)
-    path = os.path.join(UPLOAD_DIR, safe_name)
-    if not os.path.exists(path):
-        return "File not found", 404
-    return send_file(path, as_attachment=True, download_name=safe_name, mimetype="application/vnd.recordare.musicxml+xml")
+    release = load_release_info()
+    return render_template("about.html", release=release)
 
 
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+    debug = os.environ.get("FLASK_DEBUG", "False").lower() in ("true", "1")
     print("=" * 60)
-    print("  Musica AI Vibe Server Starting...")
-    print("  Open your browser at: http://127.0.0.1:5000")
+    print(f"  MUSICA Official Website Running on http://127.0.0.1:{port}")
     print("=" * 60)
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    app.run(host="127.0.0.1", port=port, debug=debug)

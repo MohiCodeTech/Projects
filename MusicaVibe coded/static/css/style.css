@@ -2028,8 +2028,9 @@ img {
    17. Responsive Design (Desktop, Tablet, Mobile)
    ---------------------------------------------------- */
 @media (max-width: 1024px) {
-  .what-is-grid {
-    grid-template-columns: 1fr;
+  .what-is-grid,
+  .download-hero-grid {
+    grid-template-columns: 1fr !important;
     gap: 2rem;
   }
 }

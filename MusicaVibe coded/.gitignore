@@ -1,0 +1,22 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# PyInstaller & Build outputs
+build/
+dist/
+releases/*.exe
+releases/*.zip
+
+# Temporary user uploads
+uploads/*
+!uploads/.gitkeep
+
+# IDE / OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

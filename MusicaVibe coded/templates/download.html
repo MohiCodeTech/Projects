@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download MUSICA for Windows — Offline Music Transcription Studio</title>
+  <meta name="description" content="Download MUSICA v{{ release.current_version }} for Windows 10 and Windows 11. Convert audio to sheet music, piano roll, PDF, MIDI, and MusicXML 100% locally offline.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="icon" type="image/jpeg" href="/static/images/logo.jpg">
+</head>
+<body>
+
+  <!-- Navigation Bar: Links on LEFT, MUSICA Logo on RIGHT -->
+  <header class="site-header">
+    <div class="container nav-container">
+      <nav class="nav-left" aria-label="Main Navigation">
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+          <div class="hamburger-line"></div>
+        </button>
+
+        <ul class="nav-menu" id="nav-menu">
+          <li><a href="/" class="nav-link">Home</a></li>
+          <li><a href="/download" class="nav-link active">Download</a></li>
+          <li><a href="/faq" class="nav-link">FAQ</a></li>
+          <li><a href="/about" class="nav-link">About</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-right">
+        <a href="/" class="brand-wrapper" title="MUSICA Home">
+          <div class="brand-text-block" style="text-align: right;">
+            <span class="brand-title">MUSICA</span>
+            <span class="brand-tagline">Musicavibe</span>
+          </div>
+          <div class="brand-logo-container">
+            <img src="/static/images/logo.jpg" alt="MUSICA Logo" class="brand-logo-img">
+          </div>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Header -->
+      <section class="transcribe-hero reveal">
+        <div class="section-tag cyan">Windows Desktop Application</div>
+        <h1 class="section-title text-gradient">MUSICA FOR WINDOWS</h1>
+        <p class="section-subtitle">
+          Run high-precision polyphonic music transcription, sheet music generation, PDF export, and playable piano rolls completely offline on your Windows PC — with zero cloud uploads.
+        </p>
+      </section>
+
+      <!-- Main Windows Download Card -->
+      <section class="glass-card reveal" style="max-width: 960px; margin: 0 auto 2.5rem auto;">
+        <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 2rem; align-items: center;" class="download-hero-grid">
+
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 1rem;">
+              <div style="width: 48px; height: 48px; border-radius: 12px; background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(139, 92, 246, 0.2)); border: 1px solid rgba(56, 189, 248, 0.4); display: flex; align-items: center; justify-content: center;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="#38bdf8" aria-hidden="true">
+                  <path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.2L21 2.8V11.5H11.5V4.2ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.2L11.5 19.8V12.5Z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 style="font-family: var(--font-future); font-size: 1.5rem; color: #fff;">MUSICA for Windows</h2>
+                <span style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--accent-cyan);">
+                  Version {{ release.current_version }} ({{ release.release_tag }}) • {{ release.platform }}
+                </span>
+              </div>
+            </div>
+
+            <p style="color: var(--text-muted); line-height: 1.75; margin-bottom: 1.5rem;">
+              MUSICA 2.0 is a standalone Windows desktop application with its audio signal-processing engine, OSMD sheet renderer, vector PDF exporter, and MP4 Piano Roll renderer bundled right inside. No Python setup or internet connection is required after installation.
+            </p>
+
+            {% if release.download_available %}
+              <div style="display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center;">
+                <a href="{{ release.download_url }}" class="btn btn-primary btn-large" id="btn-windows-download" download>
+                  <span>⬇ Download for Windows ({{ release.installer_filename }})</span>
+                </a>
+                {% if release.portable_available %}
+                  <a href="/download/windows/MUSICA-Portable-Win64.zip" class="btn btn-secondary" download>
+                    <span>📦 Portable ZIP ({{ release.portable_size_display }})</span>
+                  </a>
+                {% endif %}
+              </div>
+            {% else %}
+              <div style="padding: 1rem 1.25rem; border-radius: 12px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.4); color: #fcd34d;">
+                <strong>Installer Not Yet Published:</strong> The Windows installer (<code>MUSICA-Setup.exe</code>) has not been built or published to this release yet. Check back soon or run the local build script.
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Release Specs Box -->
+          <div style="background: rgba(10, 14, 24, 0.72); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 1.4rem;">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-cyan); margin-bottom: 0.9rem;">
+              Package Details
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.88rem;">
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span style="color: var(--text-dim);">Current Version</span>
+                <strong style="font-family: var(--font-mono); color: #fff;">v{{ release.current_version }}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span style="color: var(--text-dim);">Supported OS</span>
+                <strong style="color: #fff;">Windows 10 / 11 (64-bit)</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span style="color: var(--text-dim);">Installer File</span>
+                <strong style="font-family: var(--font-mono); color: #fff;">{{ release.installer_filename }}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span style="color: var(--text-dim);">Installer Size</span>
+                <strong style="font-family: var(--font-mono); color: var(--accent-emerald);">{{ release.installer_size_display }}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span style="color: var(--text-dim);">Source</span>
+                <strong style="color: #fff;">{{ release.download_source }}</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; gap: 0.75rem;">
+                <span style="color: var(--text-dim);">Privacy Mode</span>
+                <strong style="color: var(--accent-emerald);">100% Local Offline</strong>
+              </div>
+              {% if release.installer_sha256 %}
+              <div style="padding-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.06);">
+                <div style="color: var(--text-dim); font-size: 0.75rem; margin-bottom: 0.2rem;">SHA-256 Checksum</div>
+                <code style="font-family: var(--font-mono); font-size: 0.68rem; color: #94a3b8; word-break: break-all;">{{ release.installer_sha256 }}</code>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Installation Instructions & SmartScreen Note -->
+      <section class="glass-card reveal" style="max-width: 960px; margin: 0 auto 2.5rem auto;">
+        <h2 style="font-family: var(--font-future); font-size: 1.35rem; color: #fff; margin-bottom: 1.25rem;">
+          Installation Instructions
+        </h2>
+        <div class="visual-step-list">
+          <div class="visual-step-item">
+            <div class="visual-step-icon">1</div>
+            <div>
+              <div class="visual-step-title">Download MUSICA-Setup.exe</div>
+              <div class="visual-step-desc">Click the <strong>Download for Windows</strong> button above to save <code>{{ release.installer_filename }}</code> to your Downloads folder.</div>
+            </div>
+          </div>
+          <div class="visual-step-item">
+            <div class="visual-step-icon">2</div>
+            <div>
+              <div class="visual-step-title">Run the Windows Installer</div>
+              <div class="visual-step-desc">Double-click <code>MUSICA-Setup.exe</code> and follow the setup wizard. If Windows SmartScreen appears because the build is community-published without an EV code-signing certificate, click <strong>More info</strong> → <strong>Run anyway</strong>.</div>
+            </div>
+          </div>
+          <div class="visual-step-item">
+            <div class="visual-step-icon">3</div>
+            <div>
+              <div class="visual-step-title">Launch &amp; Transcribe Offline</div>
+              <div class="visual-step-desc">Open <strong>MUSICA</strong> from your Desktop or Start Menu. All audio files, music sheets, PDFs, MP4s, and saved projects stay strictly on your own computer.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Release History -->
+      <section class="glass-card reveal" style="max-width: 960px; margin: 0 auto;">
+        <h2 style="font-family: var(--font-future); font-size: 1.35rem; color: #fff; margin-bottom: 1.25rem;">
+          Release History
+        </h2>
+        {% for rel in release.releases %}
+          <div style="padding: 1.15rem; border-radius: 12px; background: rgba(12, 16, 28, 0.65); border: 1px solid rgba(139, 92, 246, 0.25); margin-bottom: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
+              <strong style="font-family: var(--font-future); color: #fff; font-size: 1.05rem;">{{ rel.version }}</strong>
+              <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-cyan);">{{ rel.date }}</span>
+            </div>
+            <ul style="margin-left: 1.25rem; color: var(--text-muted); font-size: 0.9rem; line-height: 1.7;">
+              {% for note in rel.notes %}
+                <li>{{ note }}</li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endfor %}
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-big-brand">MUSICAVIBE</div>
+      <p class="footer-tagline">Made by Musicians, For Musicians</p>
+
+      <ul class="footer-nav">
+        <li><a href="/" class="footer-nav-link">Home</a></li>
+        <li><a href="/download" class="footer-nav-link">Download</a></li>
+        <li><a href="/faq" class="footer-nav-link">FAQ</a></li>
+        <li><a href="/about" class="footer-nav-link">About</a></li>
+      </ul>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info-text">
+        MUSICA is an intelligent music technology platform engineered to bridge listening, transcription, theory, and learning.
+      </p>
+      <p class="footer-copy">
+        © 2026 Musicavibe. All rights reserved. Developed with the assistance of Google Antigravity.
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

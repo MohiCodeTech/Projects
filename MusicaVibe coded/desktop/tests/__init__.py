@@ -1,0 +1,1 @@
+"""MUSICA Desktop Test Suite."""
