@@ -109,8 +109,6 @@ class MusicaSynth {
       harmonics = [
         { mult: 1.0, gain: 0.85, decay: 1.0 },
         { mult: 2.0, gain: 0.40, decay: 1.25 },
-        { mult: 3.0, gain: 0.20, decay: 1.6 },
-        { mult: 4.0, gain: 0.10, decay: 2.0 },
       ];
     }
 

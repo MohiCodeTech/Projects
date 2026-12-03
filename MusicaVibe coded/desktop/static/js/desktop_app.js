@@ -32,6 +32,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   let duration = 10.0;
   let animId = null;
   let lastFrameTs = null;
+  let lastRollDrawMs = 0;
   let playedNoteSet = new Set();
   let lastBeatIdx = -1;
   const originalAudio = new Audio();
@@ -625,13 +626,25 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ----------------------------------------------------
   // Offline Sheet Music Renderer (OSMD + Fallback SVG)
   // ----------------------------------------------------
-  function renderSheetMusic(musicxmlContent) {
+  async function ensureSheetRendererLoaded() {
+    if (window.opensheetmusicdisplay?.OpenSheetMusicDisplay) return true;
+    return new Promise((resolve) => {
+      const script = document.createElement('script');
+      script.src = '/static/vendor/opensheetmusicdisplay.min.js';
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+  }
+
+  async function renderSheetMusic(musicxmlContent) {
     const target = document.getElementById('osmd-target');
     if (!target) return;
     target.innerHTML = '';
     target.style.transform = `scale(${sheetZoom})`;
     document.getElementById('lbl-sheet-zoom').textContent = `${Math.round(sheetZoom * 100)}%`;
 
+    await ensureSheetRendererLoaded();
     if (window.opensheetmusicdisplay?.OpenSheetMusicDisplay) {
       try {
         osmd = new opensheetmusicdisplay.OpenSheetMusicDisplay(target, {
@@ -883,7 +896,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     }
 
-    pianoRoll.updateTime(currentTime);
+    const nowMs = ts;
+    if (nowMs - lastRollDrawMs >= 33) {
+      pianoRoll.updateTime(currentTime);
+      lastRollDrawMs = nowMs;
+    }
     const scrollBox = document.getElementById('pianoroll-scroll');
     if (scrollBox) {
       const targetX = currentTime * pianoRoll.pixelsPerSecond - scrollBox.clientWidth * 0.45;

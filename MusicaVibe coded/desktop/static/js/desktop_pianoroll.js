@@ -233,7 +233,11 @@ class DesktopPianoRoll {
       ctx.strokeStyle = active ? '#ffffff' : col.border;
       ctx.lineWidth = active ? 2 : 1;
       ctx.beginPath();
-      ctx.roundRect(x, y, w, h, 3);
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(x, y, w, h, 3);
+      } else {
+        ctx.rect(x, y, w, h);
+      }
       ctx.fill();
       ctx.stroke();
 

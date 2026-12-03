@@ -11,6 +11,13 @@ dist/
 releases/*.exe
 releases/*.zip
 
+# Windows packaging source files (keep generated build output ignored)
+!desktop/build/
+desktop/build/*
+!desktop/build/build_windows.ps1
+!desktop/build/installer.iss
+!desktop/build/musica.spec
+
 # Temporary user uploads
 uploads/*
 !uploads/.gitkeep

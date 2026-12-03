@@ -5,6 +5,7 @@ Zero audio or personal data ever leaves the user's computer.
 """
 
 import gc
+import datetime
 import os
 import shutil
 import socket
@@ -12,6 +13,7 @@ import sys
 import threading
 import time
 import uuid
+import webbrowser
 
 from flask import Flask, jsonify, render_template, request, send_file, send_from_directory
 from werkzeug.serving import make_server
@@ -634,6 +636,41 @@ def _cleanup_on_exit(server):
         pass
 
 
+def _webview2_runtime_available():
+    """Return True when Microsoft's Edge WebView2 runtime is registered."""
+    if os.name != "nt":
+        return True
+    try:
+        import winreg
+        roots = (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER)
+        key_paths = (
+            r"SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+            r"SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}",
+        )
+        for root in roots:
+            for key_path in key_paths:
+                try:
+                    with winreg.OpenKey(root, key_path) as key:
+                        version, _ = winreg.QueryValueEx(key, "pv")
+                        if version:
+                            candidates = []
+                            program_files = os.environ.get("ProgramFiles")
+                            program_files_x86 = os.environ.get("ProgramFiles(x86)")
+                            local_app_data = os.environ.get("LOCALAPPDATA")
+                            for base in (program_files, program_files_x86):
+                                if base:
+                                    candidates.append(os.path.join(base, "Microsoft", "EdgeWebView", "Application", str(version), "msedgewebview2.exe"))
+                            if local_app_data:
+                                candidates.append(os.path.join(local_app_data, "Microsoft", "EdgeWebView", "Application", str(version), "msedgewebview2.exe"))
+                            if any(os.path.isfile(path) for path in candidates):
+                                return True
+                except OSError:
+                    continue
+    except Exception:
+        return True
+    return False
+
+
 def main():
     port = _find_free_local_port()
     flask_app = create_desktop_flask_app()
@@ -653,35 +690,66 @@ def main():
             _cleanup_on_exit(server)
         return
 
-    import webview
-
-    bridge = DesktopBridge()
-    window = webview.create_window(
-        title=f"MUSICA v{__version__} — Offline Music Transcription Studio",
-        url=url,
-        width=1360,
-        height=860,
-        min_size=(980, 660),
-        resizable=True,
-        background_color="#07090e",
-        js_api=bridge,
-    )
-    bridge.attach_window(window)
-
-    def on_closed():
-        _cleanup_on_exit(server)
-
-    window.events.closed += on_closed
-
-    start_kwargs = {"debug": False}
-    if os.path.exists(ICON_PATH):
-        start_kwargs["icon"] = ICON_PATH
+    if not _webview2_runtime_available():
+        log_path = os.path.join(DATA_DIR, "startup.log")
+        with open(log_path, "a", encoding="utf-8") as log:
+            log.write(
+                f"{datetime.datetime.now(datetime.timezone.utc).isoformat()} "
+                "Microsoft Edge WebView2 Runtime is not installed\n"
+            )
+        webbrowser.open(url)
+        try:
+            while True:
+                time.sleep(0.5)
+        except KeyboardInterrupt:
+            pass
+        finally:
+            _cleanup_on_exit(server)
+        return
 
     try:
-        webview.start(**start_kwargs)
-    except TypeError:
-        # Older pywebview versions may not accept icon= on start()
-        webview.start(debug=False)
+        import webview
+
+        bridge = DesktopBridge()
+        window = webview.create_window(
+            title=f"MUSICA v{__version__} — Offline Music Transcription Studio",
+            url=url,
+            width=1360,
+            height=860,
+            min_size=(980, 660),
+            resizable=True,
+            background_color="#07090e",
+            js_api=bridge,
+        )
+        bridge.attach_window(window)
+
+        def on_closed():
+            _cleanup_on_exit(server)
+
+        window.events.closed += on_closed
+
+        start_kwargs = {"debug": False}
+        if os.path.exists(ICON_PATH):
+            start_kwargs["icon"] = ICON_PATH
+
+        try:
+            webview.start(**start_kwargs)
+        except TypeError:
+            # Older pywebview versions may not accept icon= on start()
+            webview.start(debug=False)
+    except Exception as exc:
+        # WebView2 may be absent or damaged. Opening the app in the user's
+        # browser keeps the same local-only interface usable instead of
+        # showing a permanent black PyWebView window.
+        log_path = os.path.join(DATA_DIR, "startup.log")
+        with open(log_path, "a", encoding="utf-8") as log:
+            log.write(f"{datetime.datetime.now(datetime.timezone.utc).isoformat()} {exc}\n")
+        webbrowser.open(url)
+        try:
+            while True:
+                time.sleep(0.5)
+        except KeyboardInterrupt:
+            pass
     finally:
         _cleanup_on_exit(server)
 
