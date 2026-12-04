@@ -58,6 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // ----------------------------------------------------
   const revealElements = document.querySelectorAll('.reveal');
   if (revealElements.length > 0 && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('reveal-animations');
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
