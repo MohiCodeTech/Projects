@@ -1,6 +1,6 @@
 ; MUSICA 2.0 Windows Installer Script (Inno Setup 6)
 #define MyAppName "MUSICA"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "2.0.1"
 #define MyAppPublisher "Musicavibe"
 #define MyAppURL "https://github.com/MohiCodeTech/Projects"
 #define MyAppExeName "MUSICA.exe"

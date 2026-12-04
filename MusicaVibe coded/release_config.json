@@ -6,8 +6,8 @@
   "platform": "Windows 10 & Windows 11 (64-bit)",
   "installer_filename": "MUSICA-Setup.exe",
   "github_repo": "MohiCodeTech/Projects",
-  "use_github_release": false,
-  "github_release_url": "https://github.com/MohiCodeTech/Projects/releases/download/v2.0.0/MUSICA-Setup.exe",
+  "use_github_release": true,
+  "github_release_url": "https://github.com/MohiCodeTech/Projects/releases/tag/v2.0.1",
   "local_installer_paths": [
     "releases/MUSICA-Setup.exe",
     "dist/installer/MUSICA-Setup.exe"
