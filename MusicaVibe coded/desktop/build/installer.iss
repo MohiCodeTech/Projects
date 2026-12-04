@@ -76,8 +76,8 @@ begin
     DownloadTemporaryFile('{#WebView2BootstrapperUrl}', 'MicrosoftEdgeWebView2Setup.exe', '', nil);
   except
     Result := 'MUSICA requires the Microsoft Edge WebView2 Runtime, but its installer could not be downloaded.' +
-      #13#10#13#10 + GetExceptionMessage +
-      #13#10#13#10 + 'Connect to the internet and retry, or install the runtime manually from https://developer.microsoft.com/microsoft-edge/webview2/.';
+      Chr(13) + Chr(10) + Chr(13) + Chr(10) + GetExceptionMessage +
+      Chr(13) + Chr(10) + Chr(13) + Chr(10) + 'Connect to the internet and retry, or install the runtime manually from https://developer.microsoft.com/microsoft-edge/webview2/.';
     Exit;
   end;
 
