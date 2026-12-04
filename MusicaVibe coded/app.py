@@ -34,13 +34,13 @@ def load_release_info():
     """Load release metadata and check whether a genuine Windows installer exists."""
     cfg = {
         "app_name": "MUSICA",
-        "current_version": "2.0.0",
-        "release_tag": "v2.0.0",
-        "release_date": "2026-12-03",
+        "current_version": "2.0.1",
+        "release_tag": "v2.0.1",
+        "release_date": "2026-12-04",
         "platform": "Windows 10 & Windows 11 (64-bit)",
         "installer_filename": "MUSICA-Setup.exe",
-        "use_github_release": False,
-        "github_release_url": "",
+        "use_github_release": True,
+        "github_release_url": "https://github.com/MohiCodeTech/Projects/releases/tag/v2.0.1",
         "local_installer_paths": ["releases/MUSICA-Setup.exe"],
         "portable_zip_paths": ["releases/MUSICA-Portable-Win64.zip"],
         "releases": [],
